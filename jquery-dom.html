@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 4b - Q3: Native JavaScript vs jQuery</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .myStyle { background-color: coral; padding: 16px; }
+    button { padding: 8px 16px; font-size: 1rem; cursor: pointer; margin-top: 12px; }
+  </style>
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+</head>
+<body>
+  <h1>Q3: jQuery equivalents</h1>
+
+  <div id="myElement">Original Text</div>
+
+  <div id="myDIV"><p>I am a myDIV.</p></div>
+
+  <button id="myButton">Click me</button>
+
+  <script>
+    $(function () {
+      // (a) document.getElementById("myElement").textContent = "Modified Text";
+      $("#myElement").text("Modified Text");
+
+      // (b) document.querySelector("#myDIV").classList.add("myStyle");
+      $("#myDIV").addClass("myStyle");
+
+      // (c) document.getElementById("myButton").addEventListener("click", () => alert("Button clicked!"));
+      $("#myButton").on("click", function () {
+        alert("Button clicked!");
+      });
+    });
+  </script>
+</body>
+</html>

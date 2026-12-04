@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 4b - Q2: Retrieve and Display JSON Data</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    h2 { margin-bottom: 4px; }
+    .error { color: #b00020; font-weight: bold; }
+    ul { margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Books (loaded from books.json)</h1>
+  <div id="output" role="status" aria-live="polite">Loading...</div>
+
+  <script>
+    const output = document.getElementById("output");
+
+    // helper: create an element with safe text
+    function makeElement(tag, text) {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      return el;
+    }
+
+    async function loadBooks() {
+      try {
+        const response = await fetch("books.json");
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status + " while loading books.json");
+        }
+        const data = await response.json();   // throws if the JSON is invalid
+
+        if (!data.books || data.books.length < 2) {
+          throw new Error("books.json does not contain two books.");
+        }
+
+        output.textContent = "";
+
+        // (a) Title of the first book
+        output.appendChild(makeElement("h2", "(a) Title of the first book"));
+        output.appendChild(makeElement("p", data.books[0].title));
+
+        // (b) Author of the second book
+        output.appendChild(makeElement("h2", "(b) Author of the second book"));
+        output.appendChild(makeElement("p", data.books[1].author));
+
+        // (c) Genres of both books, grouped by book title
+        output.appendChild(makeElement("h2", "(c) Genres of both books"));
+        const list = document.createElement("ul");
+        data.books.forEach(function (book) {
+          list.appendChild(makeElement("li", book.title + " — " + book.genres.join(", ")));
+        });
+        output.appendChild(list);
+      } catch (error) {
+        output.textContent = "";
+        const msg = makeElement("p", "Sorry, the book data could not be loaded. Please check that books.json exists, is valid JSON, and that the page is opened through a local server. (" + error.message + ")");
+        msg.className = "error";
+        output.appendChild(msg);
+      }
+    }
+
+    loadBooks();
+  </script>
+</body>
+</html>
