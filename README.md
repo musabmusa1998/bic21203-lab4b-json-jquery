@@ -1,6 +1,6 @@
 # BIC21203 Web Development – Lab 4b: Client-Side Scripting (JSON and jQuery)
 
-- **Name / Student ID:** <your name> / <your student ID>
+- **Name / Student ID:** Musab AliMohamed Musa / BI240029
 - **Session:** 2026/2027
 
 ## Files
